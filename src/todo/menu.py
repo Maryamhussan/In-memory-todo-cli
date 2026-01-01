@@ -15,16 +15,17 @@ class MarkMenuSystem:
 
     def display_menu(self):
         """Display the main menu with numbered options."""
-        print("\n" + "="*40)
-        print("  TASK MARKING APPLICATION - MAIN MENU")
-        print("="*40)
+        print("\n" + "="*50)
+        print("Welcome to the Interactive Todo Application!")
+        print("="*50)
+        print("Main Menu:")
         print("1) Add task")
         print("2) View tasks")
         print("3) Update task")
         print("4) Delete task")
         print("5) Mark task")
         print("6) Exit")
-        print("="*40)
+        print("="*50)
 
     def get_user_choice(self) -> Optional[int]:
         """Get and validate user menu choice."""

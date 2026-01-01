@@ -28,8 +28,6 @@ def marking_main():
     # Create and run the marking menu system
     menu = MarkMenuSystem(task_list)
 
-    print("Welcome to the Interactive Todo Application!")
-
     while menu.running:
         try:
             menu.display_menu()

@@ -12,13 +12,39 @@ class TaskItem:
         self.id = id
         self.title = title
         self.description = description
-        self.completed = completed
+        # Use the property setter for completed to ensure status is set correctly
+        self._completed = completed
         # For the initial state, if completed=False, it's unmarked, not incomplete
         # Only explicitly marked tasks should show as [X] or [O]
         if completed:
-            self.status = 'completed'  # Marked as complete
+            self._status = 'completed'  # Marked as complete
         else:
-            self.status = 'unmarked'  # New task, not yet marked
+            self._status = 'unmarked'  # New task, not yet marked
+
+    @property
+    def completed(self):
+        return self._completed
+
+    @completed.setter
+    def completed(self, value: bool):
+        self._completed = value
+        # If completed is being set directly, update status accordingly
+        # Only update status if it's not already set to a specific state
+        if value:
+            self._status = 'completed'
+        else:
+            # If setting to False, and current status is 'completed', then change to 'incomplete'
+            # If it was 'unmarked', keep it as 'unmarked' to maintain the initial state
+            if self._status == 'completed':
+                self._status = 'incomplete'
+
+    @property
+    def status(self):
+        return self._status
+
+    @status.setter
+    def status(self, value: str):
+        self._status = value
 
     def __str__(self) -> str:
         # Display format: ID -> [STATUS] -> Title
